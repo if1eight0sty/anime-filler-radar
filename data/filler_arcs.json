@@ -1,0 +1,398 @@
+{
+  "naruto-shippuden": [
+    {
+      "start": 57,
+      "end": 71,
+      "arc": "Twelve Guardian Ninja Arc",
+      "verdict": "worth_watching",
+      "verdict_label": "Worth Considering",
+      "summary": "Team 7 investigates stolen Fire Temple graves and meets Sora, a monk tied to Nine-Tails chakra. Expands Asuma's backstory right before his big canon arc — solid emotional buildup, though skippable if you want pure manga pace."
+    },
+    {
+      "start": 90,
+      "end": 112,
+      "arc": "Three-Tails' Appearance Arc",
+      "verdict": "optional",
+      "verdict_label": "Optional — Up to You",
+      "summary": "Konoha teams clash with Orochimaru's Crystal Style user Guren while racing to seal the wild Three-Tails. Has fun teamwork and decent fights, but drags over 23 episodes — easy to skip if you want to stay on the main plot."
+    },
+    {
+      "start": 144,
+      "end": 151,
+      "arc": "Six-Tails Unleashed Arc",
+      "verdict": "worth_watching",
+      "verdict_label": "Worth Watching",
+      "summary": "Team 7 protects Hotaru and crosses paths with Utakata, the Six-Tails jinchuriki. Short (8 eps), surprisingly emotional, and ties cleanly right into Pain's hunt."
+    },
+    {
+      "start": 170,
+      "end": 171,
+      "arc": "Fourth Hokage's Legacy Special",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Two-part flashback treasure hunt featuring kid Team 7 looking for a supposed secret left by the Fourth Hokage. Lighthearted movie promo — zero impact on the main story."
+    },
+    {
+      "start": 176,
+      "end": 196,
+      "arc": "Past Arc: Locus of Konoha",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Long streak of standalone childhood flashback episodes placed right after the Pain arc. A few nostalgic moments (like Ep 176–178 Iruka & Ep 190 Guy), but overall a momentum-killer — safe to skip."
+    },
+    {
+      "start": 223,
+      "end": 242,
+      "arc": "Paradise Life on a Boat",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Comedy sea adventures while Naruto sails toward Turtle Island (ghost ships, giant mushrooms, talking animals, marlin battles). Pure detour with zero plot relevance — easy skip straight to Ep 243."
+    },
+    {
+      "start": 257,
+      "end": 260,
+      "arc": "Naruto & Sasuke Recap",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Four-episode recap retelling Naruto and Sasuke's rivalry from Part 1 through Shippuden. Pure clip show — skip unless you need a refresher."
+    },
+    {
+      "start": 271,
+      "end": 271,
+      "arc": "Road to Sakura",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Tie-in promo episode for the 'Road to Ninja' movie where an alternate-universe Sakura lands in Konoha. Fun only if you plan to watch the movie."
+    },
+    {
+      "start": 279,
+      "end": 281,
+      "arc": "War Sidestories",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Minor Fourth Great Ninja War side skirmishes (White Zetsu traps and the Allied Mom Force). Light comedy detour — safe to skip."
+    },
+    {
+      "start": 284,
+      "end": 289,
+      "arc": "Seven Ninja Swordsmen Sidestories",
+      "verdict": "optional",
+      "verdict_label": "Optional — Up to You",
+      "summary": "Extra war battles showcasing reanimated Seven Ninja Swordsmen and side characters like Pakura, Gari, and Omoi. Decent action, but not required for the main plot."
+    },
+    {
+      "start": 290,
+      "end": 295,
+      "arc": "Power (Chikara) Arc",
+      "verdict": "must_watch",
+      "verdict_label": "Must-Watch Filler",
+      "summary": "6-episode 500th-episode anniversary mini-movie where Team 7 investigates Kabuto's massacre at the Hole. Gorgeous movie-tier animation and hype fights — totally standalone, strongly worth watching."
+    },
+    {
+      "start": 303,
+      "end": 320,
+      "arc": "Reanimated War Sidestories",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Scattered side fights against resurrected Part 1 foes (Sound Four, Hayate, Yota, Toroi). Breaks up the war pacing — mostly skippable, though Ep 303–305 (Sound Four) is mildly nostalgic."
+    },
+    {
+      "start": 347,
+      "end": 348,
+      "arc": "Creation of the Akatsuki (Yahiko & Nagato)",
+      "verdict": "worth_watching",
+      "verdict_label": "Worth Watching",
+      "summary": "Expands how Yahiko, Nagato, and Konan originally founded the Akatsuki and how Obito manipulated them. Short 2-ep canon-feeling backstory — worth watching."
+    },
+    {
+      "start": 349,
+      "end": 361,
+      "arc": "Kakashi's Anbu Arc",
+      "verdict": "must_watch",
+      "verdict_label": "Must-Watch Filler",
+      "summary": "Deep dive into Kakashi, Tenzo (Yamato), Minato, and young Itachi's time in the Anbu Black Ops after the Nine-Tails attack. Widely ranked the best filler arc in Shippuden — definitely watch it."
+    },
+    {
+      "start": 376,
+      "end": 377,
+      "arc": "Mecha-Naruto Special",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Absurd two-part comedy promo for a Naruto video game featuring a robot Naruto invading Konoha. Ridiculous slapstick right in the middle of the war — easy skip unless you want a weird laugh."
+    },
+    {
+      "start": 389,
+      "end": 390,
+      "arc": "Hanabi's Story",
+      "verdict": "optional",
+      "verdict_label": "Optional — Up to You",
+      "summary": "Short flashback focusing on Hinata and her younger sister Hanabi (tie-in to 'The Last' movie). Sweet sister backstory, easy 2-ep watch or skip."
+    },
+    {
+      "start": 394,
+      "end": 413,
+      "arc": "In Naruto's Footsteps (New Chunin Exams)",
+      "verdict": "optional",
+      "verdict_label": "Optional — Up to You",
+      "summary": "Flashback showing how Konoha 11 and the Sand siblings took the Chunin Exams while Naruto was away training with Jiraiya. Fun fights and Fu (Seven-Tails) lore, but interrupts the climax of the war."
+    },
+    {
+      "start": 416,
+      "end": 417,
+      "arc": "Formation of Team Minato",
+      "verdict": "worth_watching",
+      "verdict_label": "Worth Watching",
+      "summary": "Short 2-ep flashback showing young Kakashi, Obito, Rin, and Minato forming their squad. Quick emotional context that fits naturally into the war."
+    },
+    {
+      "start": 427,
+      "end": 450,
+      "arc": "Infinite Tsukuyomi Dreams / Jiraiya Shinobi Handbook",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Characters' dream worlds inside the Infinite Tsukuyomi, followed by Tsunade reading a 20-ep alternate-universe story where Minato and Kushina lived. Massive pacing roadblock right before the finale — easy skip (except maybe Ep 427–428 if curious)."
+    },
+    {
+      "start": 451,
+      "end": 458,
+      "arc": "Itachi Shinden Arc",
+      "verdict": "must_watch",
+      "verdict_label": "Must-Watch Filler",
+      "summary": "Adapted from the official Itachi light novels — covers Itachi's childhood, Shisui's bond, Anbu days, and the Uchiha massacre from his perspective. Essential character depth — do not skip."
+    },
+    {
+      "start": 464,
+      "end": 468,
+      "arc": "Hagoromo, Indra & Ashura Backstory",
+      "verdict": "worth_watching",
+      "verdict_label": "Worth Watching",
+      "summary": "Expands the Sage of Six Paths' sons Indra and Ashura and the origin of the Uchiha/Senju cycle of hatred. Adds strong thematic weight to the final battle — worth watching."
+    },
+    {
+      "start": 480,
+      "end": 483,
+      "arc": "Childhood Sidestories",
+      "verdict": "optional",
+      "verdict_label": "Optional — Up to You",
+      "summary": "Quiet, beautifully animated slice-of-life vignettes of Naruto, Hinata, Sasuke, Sakura, Gaara, Shikamaru, Jiraiya, and Kakashi as kids. Relaxing epilogue vibes, but totally optional."
+    }
+  ],
+  "naruto": [
+    {
+      "start": 101,
+      "end": 101,
+      "arc": "Gotta See! Kakashi-Sensei's True Face!",
+      "verdict": "must_watch",
+      "verdict_label": "Must-Watch Filler",
+      "summary": "Team 7 pulls off increasingly ridiculous schemes to see what Kakashi is hiding under his mask. Legendary classic comedy episode — absolute must-watch."
+    },
+    {
+      "start": 102,
+      "end": 106,
+      "arc": "Land of Tea Escort Mission",
+      "verdict": "optional",
+      "verdict_label": "Optional — Up to You",
+      "summary": "Team 7 guards a runner in a cross-country race against Rain ninja. Short 5-ep breather right before Sasuke's descent — decent but skippable."
+    },
+    {
+      "start": 136,
+      "end": 219,
+      "arc": "Post-Sasuke Retrieval Filler Mega-Stretch",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "An 84-episode run of standalone side missions before Shippuden. Mostly skippable (jump straight to Ep 220's second half), though Ep 148–151 (Hinata's Bikochu mission) and Ep 178–183 (Star Village) are fun highlights if you want more Part 1."
+    }
+  ],
+  "one-piece": [
+    {
+      "start": 54,
+      "end": 61,
+      "arc": "Warship Island Arc",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "The Straw Hats help a young girl named Apis return an ancient Millennial Dragon to its nest. Slow early filler with a minor canon contradiction — safe to skip to Ep 62 (Laboon)."
+    },
+    {
+      "start": 131,
+      "end": 135,
+      "arc": "Post-Alabasta Character Episodes",
+      "verdict": "worth_watching",
+      "verdict_label": "Worth Watching",
+      "summary": "Five cozy standalone episodes giving Chopper, Nami, Sanji, Usopp, and Zoro each a spotlight after Alabasta. Great crew chemistry — short and charming."
+    },
+    {
+      "start": 136,
+      "end": 143,
+      "arc": "Goat Island & Ruluka Island Arcs",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Side detours involving an old man with goats and a time-warping Rainbow Mist. Zero connection to the main plot — easy skip straight to Jaya (Ep 144)."
+    },
+    {
+      "start": 196,
+      "end": 206,
+      "arc": "G-8 Arc",
+      "verdict": "must_watch",
+      "verdict_label": "Must-Watch Filler",
+      "summary": "Falling from Skypiea, the Straw Hats crash right inside a fortified Marine base and must outwit Vice Admiral Jonathan to escape. Universally praised as the best filler arc in anime — do NOT skip!"
+    },
+    {
+      "start": 220,
+      "end": 226,
+      "arc": "Ocean's Dream & Foxy's Return",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "The crew loses their memories to a seahorse, followed by a brief rematch with Foxy. Repetitive detour right before Water 7 — safe to skip."
+    },
+    {
+      "start": 326,
+      "end": 335,
+      "arc": "Ice Hunter Arc",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "A family of bounty hunters steals the Straw Hats' flag in an icy sea. Decent comedy, but slows down the road to Thriller Bark — safe to skip."
+    },
+    {
+      "start": 382,
+      "end": 384,
+      "arc": "Spa Island & Brook's Struggle",
+      "verdict": "optional",
+      "verdict_label": "Optional — Up to You",
+      "summary": "Ep 382–383 are skippable Foxy resort antics, but Ep 384 is a sweet slice-of-life episode showing Brook trying to fit into the crew."
+    },
+    {
+      "start": 426,
+      "end": 429,
+      "arc": "Little East Blue (Strong World Tie-In)",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Movie tie-in arc interrupts Impel Down right in the middle of the prison break. Only watch if you're pairing it with One Piece Film: Strong World."
+    },
+    {
+      "start": 575,
+      "end": 578,
+      "arc": "Z's Ambition (Film Z Tie-In)",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Four-episode tie-in introducing a giant girl named Lily right before Punk Hazard. Skippable unless you're watching One Piece Film: Z."
+    },
+    {
+      "start": 626,
+      "end": 628,
+      "arc": "Caesar Retrieval Arc",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Kung Fu Dugongs and a pet-controlling pirate briefly hijack Caesar before Dressrosa. Short, silly detour — easy skip."
+    },
+    {
+      "start": 747,
+      "end": 750,
+      "arc": "Silver Mine (Film Gold Tie-In)",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Luffy and Bartolomeo get trapped in a silver mine fortress. Only relevant as a prequel to Film: Gold — easy skip to Zou."
+    },
+    {
+      "start": 780,
+      "end": 782,
+      "arc": "Marine Rookie Arc",
+      "verdict": "optional",
+      "verdict_label": "Optional — Up to You",
+      "summary": "Luffy's starving squad raids a Marine base for food on the way to Whole Cake Island. Short 3-ep G-8 lite — fun if you want a quick laugh, otherwise skip."
+    }
+  ],
+  "bleach": [
+    {
+      "start": 64,
+      "end": 109,
+      "arc": "Bount Arc",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "46-episode arc about vampire-like soul-eaters called Bounts attacking Karakura Town and Soul Society. Notoriously slow and drags on forever — overwhelmingly recommended to skip straight to Ep 110."
+    },
+    {
+      "start": 128,
+      "end": 137,
+      "arc": "Arrancar Prep Sidestories",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Standalone slice-of-life and minor Hollow missions while the Soul Reapers stay in Karakura Town. Mostly skippable, though Ep 132 (Toshiro playing soccer) is fun."
+    },
+    {
+      "start": 168,
+      "end": 189,
+      "arc": "New Captain Shusuke Amagai Arc",
+      "verdict": "optional",
+      "verdict_label": "Optional — Up to You",
+      "summary": "A mysterious new 3rd Division captain arrives while Ichigo protects a noble princess. Decent fights, but brutally interrupts the Hueco Mundo invasion — best skipped on a first watch."
+    },
+    {
+      "start": 228,
+      "end": 228,
+      "arc": "Summer! Sea! Swimsuit Festival!",
+      "verdict": "optional",
+      "verdict_label": "Optional — Up to You",
+      "summary": "Classic anime beach episode with the Soul Reapers building sandcastles and fighting a giant watermelon monster. Pure comedy breather."
+    },
+    {
+      "start": 230,
+      "end": 265,
+      "arc": "Zanpakuto Unknown Tales Arc",
+      "verdict": "worth_watching",
+      "verdict_label": "Worth Watching",
+      "summary": "Every Soul Reaper's Zanpakuto spirit materializes and rebels against their masters. Great character designs, awesome fights, and fan-favorite filler — worth watching (or returning to after Aizen's arc)."
+    },
+    {
+      "start": 317,
+      "end": 342,
+      "arc": "Gotei 13 Invading Army (Reigai) Arc",
+      "verdict": "worth_watching",
+      "verdict_label": "Worth Watching",
+      "summary": "Clone Soul Reapers infiltrate Soul Society while Ichigo's powers fade after fighting Aizen. Surprisingly movie-grade sakuga animation and emotional payoff — one of Bleach's best filler arcs."
+    }
+  ],
+  "dragon-ball-z": [
+    {
+      "start": 39,
+      "end": 44,
+      "arc": "Fake Namek",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Gohan, Krillin, and Bulma get tricked by psychic aliens posing as Namekians on a fake planet. Classic stalling filler — easy skip."
+    },
+    {
+      "start": 108,
+      "end": 117,
+      "arc": "Garlic Jr. Saga",
+      "verdict": "skip",
+      "verdict_label": "Safe to Skip",
+      "summary": "Sequel to the Dead Zone movie where Gohan, Piccolo, and Krillin defend Earth from Garlic Jr. while Goku is away. Gives Piccolo and Gohan some shine, but totally skippable."
+    },
+    {
+      "start": 125,
+      "end": 125,
+      "arc": "Goku's Ordeal (Driving Episode)",
+      "verdict": "must_watch",
+      "verdict_label": "Must-Watch Filler",
+      "summary": "Chi-Chi forces Goku and Piccolo (in iconic street clothes) to get their driver's licenses. Peak Dragon Ball comedy — absolute must-watch."
+    },
+    {
+      "start": 195,
+      "end": 199,
+      "arc": "Other World Tournament",
+      "verdict": "worth_watching",
+      "verdict_label": "Worth Watching",
+      "summary": "Goku enters an afterlife martial arts tournament and faces Pikkon. Short (5 eps), fun action, and introduces a fan-favorite rival — worth watching."
+    }
+  ],
+  "boruto-naruto-next-generations": [
+    {
+      "start": 128,
+      "end": 136,
+      "arc": "Time Slip Arc",
+      "verdict": "must_watch",
+      "verdict_label": "Must-Watch Filler",
+      "summary": "Boruto and Sasuke travel back in time to Part 1 Konoha and meet young Naruto and Jiraiya. Pure nostalgia gold — easily one of Boruto's best arcs."
+    }
+  ]
+}
