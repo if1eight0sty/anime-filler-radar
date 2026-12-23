@@ -1,43 +1,62 @@
 # Anime Filler Radar
 
-Real-time anime filler detector for Linux (MPRIS / `playerctl`) with desktop notifications, spoiler-free arc summaries, watch/skip verdicts, and a native Quickshell (`illogical-impulse` / `ii`) status bar widget.
+Real-time anime filler detector for Linux (MPRIS / `playerctl`) with desktop notifications, spoiler-free arc summaries, watch/skip verdicts, and an optional native status bar widget for [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse` / Quickshell `ii`).
 
 ## Features
 
-- **Automatic MPRIS detection** across browsers (Chrome, Firefox, Brave, Zen — Re:ANIME, HiAnime, Crunchyroll, etc.) and local players (`mpv`, `vlc`, etc.). Ignores music players like Spotify/MPD.
-- **Pure Filler & Mixed Canon/Filler alerts** via `notify-send` (silent on canon episodes, deduplicated per episode).
+- **Automatic MPRIS detection** across browsers (Chrome, Chromium, Firefox, Brave, Zen — Re:ANIME, HiAnime, Crunchyroll, etc.) and local players (`mpv`, `vlc`, etc.). Automatically ignores music players like Spotify/MPD.
+- **Pure Filler & Mixed Canon/Filler alerts** via `notify-send` (completely silent on canon episodes, deduplicated per episode).
 - **Spoiler-free arc summaries & Watch/Skip verdicts** (`Must-Watch Filler`, `Worth Watching`, `Optional`, `Safe to Skip`) from:
-  1. Curated arc guide (`data/filler_arcs.json` — Naruto Shippuden, Naruto, One Piece, Bleach, Dragon Ball Z, Boruto)
-  2. Automatic live episode synopses & ratings from TVMaze / Kitsu for any other anime
+  1. Curated filler arc guide (`data/filler_arcs.json` — Naruto Shippuden, Naruto, One Piece, Bleach, Dragon Ball Z, Boruto)
+  2. Automatic live episode synopses & ratings from **TVMaze** / **Kitsu** for any other anime
 - **Next-canon skip calculator** (e.g., `Range: Ep 57–71 (15 eps) → Next Canon: Ep 72`).
-- **Native Quickshell `ii` bar pill & hover card** (auto-hides when not watching anime).
+- **Native Quickshell `ii` bar pill & hover card** built for [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (auto-hides when not watching anime).
 - **7-day local cache** in `~/.cache/anime-filler-watch/` for instant lookups.
 
-## Requirements (Arch Linux)
+## Prerequisites
 
+### Required (all Linux desktops)
+- **Python 3.10+** with `requests` and `beautifulsoup4`
+- **`playerctl`** (MPRIS media monitoring)
+- **`libnotify`** (`notify-send`) + any desktop notification daemon (Quickshell `ii`, `dunst`, `mako`, `swaync`, KDE/GNOME built-in, etc.)
+- **`systemd`** user session (for autostart)
+
+Install on **Arch Linux**:
 ```bash
 sudo pacman -S python playerctl libnotify python-requests python-beautifulsoup4
 ```
 
-## Install (on this PC or another PC)
+Install on **Debian / Ubuntu**:
+```bash
+sudo apt install python3 playerctl libnotify-bin python3-requests python3-bs4
+```
+
+Install on **Fedora**:
+```bash
+sudo dnf install python3 playerctl libnotify python3-requests python3-beautifulsoup4
+```
+
+### Optional
+- **Status bar widget**: [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse` Quickshell `ii` setup at `~/.config/quickshell/ii`). On any other desktop (Waybar, KDE, GNOME, Sway, etc.), `./install.sh` skips the bar widget cleanly while keeping the daemon, notifications, and live `~/.cache/anime-filler-watch/state.json`.
+- **Better browser URL detection**: `plasma-browser-integration` (optional — Chromium/Firefox MPRIS already works without it, though Plasma Browser Integration exposes the full streaming URL as well).
+
+## Install
 
 ```bash
+git clone git@github.com:if1eight0sty/anime-filler-radar.git ~/anime-filler-radar
+cd ~/anime-filler-radar
 ./install.sh
 ```
 
-Works on **any** Linux desktop:
-- If `~/.config/quickshell/ii` is present, it installs & wires the Quickshell bar widget automatically.
-- On other desktops (KDE, GNOME, Waybar, Sway, etc.), it skips Quickshell cleanly and runs the daemon + desktop notifications + `~/.cache/anime-filler-watch/state.json`.
-
 ### Restoring after `dots-hyprland` updates
 
-`dots-hyprland` syncs `~/.config/quickshell/ii`, which resets QML files. Restore the bar widget in one second with:
+[end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) syncs `~/.config/quickshell/ii`, which resets custom QML files. Restore the bar pill in one second after updating your dotfiles:
 
 ```bash
-./install.sh --bar-only
+~/anime-filler-radar/install.sh --bar-only
 ```
 
-### Daemon-only install (no Quickshell edits)
+### Daemon-only install (skip Quickshell widget)
 
 ```bash
 ./install.sh --skip-bar
@@ -57,3 +76,8 @@ anime-filler-watch --test "One Piece - Episode 196" --notify          # Must-Wat
 ```bash
 ./uninstall.sh
 ```
+
+## Credits
+
+- Status bar indicator & popup widget styled for [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse` / Quickshell `ii`).
+- Episode filler classification powered by [AnimeFillerList](https://www.animefillerlist.com/), with dynamic episode synopses & ratings from [TVMaze](https://www.tvmaze.com/) and [Kitsu](https://kitsu.app/).
