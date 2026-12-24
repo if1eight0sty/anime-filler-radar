@@ -54,6 +54,9 @@ install_core() {
 
   install -m 755 "$SCRIPT_DIR/bin/anime-filler-watch" "$HOME/.local/bin/anime-filler-watch"
   install -m 644 "$SCRIPT_DIR/data/filler_arcs.json" "$HOME/.local/share/anime-filler-watch/filler_arcs.json"
+  if [ -f "$SCRIPT_DIR/omalauncher/55-anime-filler.owl" ]; then
+    install -m 644 "$SCRIPT_DIR/omalauncher/55-anime-filler.owl" "$HOME/.local/share/anime-filler-watch/55-anime-filler.owl"
+  fi
   install -m 644 "$SCRIPT_DIR/systemd/anime-filler-watch.service" "$HOME/.config/systemd/user/anime-filler-watch.service"
 
   echo "==> Enabling & starting systemd user service..."

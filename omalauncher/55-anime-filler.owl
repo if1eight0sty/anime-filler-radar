@@ -1,0 +1,266 @@
+widget "anime filler radar" {
+  page: 1
+  order: 5
+  size: 6x2
+  minSize: 3x2
+
+  meta { owl: 10 }
+
+  // Change this IP if your PC's Tailscale or LAN IP changes
+  let api = "http://100.97.15.13:8765"
+
+  source feed = http("${api}/state.json") every 5s timeout 4s json status
+
+  state lastAlert = "" persist
+  state muted = false persist
+
+  let online = feed != null && feed.ok
+  let d = online ? feed.out : null
+  let active = d != null && d.active == true
+
+  let status = active ? (d.status ?? "none") : "none"
+  let show = active ? (d.show ?? "") : ""
+  let ep = active ? (d.episode ?? 0) : 0
+  let epTitle = active ? (d.episode_title ?? "") : ""
+  let arcName = active ? (d.arc_name ?? "") : ""
+  let verdict = active ? (d.verdict ?? "") : ""
+  let verdictLabel = active ? (d.verdict_label ?? "") : ""
+  let desc = active ? (d.description ?? "") : ""
+  let nextCanon = active ? (d.next_canon ?? 0) : 0
+  let nextCanonTitle = active ? (d.next_canon_title ?? "") : ""
+  let arcStart = active ? (d.filler_arc_start ?? ep) : 0
+  let arcEnd = active ? (d.filler_arc_end ?? ep) : 0
+  let arcLen = active ? (d.filler_arc_length ?? 0) : 0
+  let sourceName = active ? (d.source ?? "") : ""
+  let sourceUrl = active ? (d.source_url ?? "") : ""
+  let pcHost = d != null ? (d.host ?? "PC") : "PC"
+
+  let isFiller = status == "filler"
+  let isMixed = status == "mixed"
+  let isAlert = isFiller || isMixed
+  let isMustWatch = isFiller && verdict == "must_watch"
+
+  let badgeColor = !online ? muted : !active ? muted : isMustWatch ? yellow : isFiller ? red : isMixed ? orange : status == "anime_canon" ? cyan : green
+  let verdictColor = (verdict == "must_watch" || verdict == "worth_watching") ? green : (verdict == "optional" || verdict == "watch_mixed") ? yellow : red
+
+  let badgeText = !online ? "PC OFFLINE" : !active ? "RADAR IDLE" : isMustWatch ? "FILLER ★" : isFiller ? "FILLER" : isMixed ? "MIXED" : status == "anime_canon" ? "ANIME CANON" : "CANON"
+  let epChip = !active ? "" : (isFiller && nextCanon > 0) ? "Ep ${ep} → ${nextCanon}" : "Ep ${ep}"
+  let subLine = !online ? "Waiting for ${pcHost} (${api})" : !active ? "Watching ${pcHost} for anime…" : isAlert ? (verdictLabel != "" ? (arcName != "" ? "${verdictLabel} · ${arcName}" : verdictLabel) : (epTitle != "" ? epTitle : "Tap for filler briefing")) : (epTitle != "" ? epTitle : "Canon episode — enjoy")
+
+  let alertKey = active && isAlert ? "${show}:${ep}:${status}" : ""
+
+  on alertKey first {
+    if !muted && value != "" && value != lastAlert {
+      lastAlert = value
+      let skipPart = nextCanon > 0 ? " → Skip to Ep ${nextCanon}" : ""
+      let lead = verdictLabel != "" ? "${verdictLabel}" : (isFiller ? "Pure Filler" : "Mixed Canon/Filler")
+      let detail = desc != "" ? desc : epTitle
+      let title = isFiller ? (isMustWatch ? "FILLER ★ — ${show} Ep ${ep}" : "FILLER — ${show} Ep ${ep}") : "MIXED — ${show} Ep ${ep}"
+      notify(title, "${lead}${skipPart}\n${detail}")
+      haptic()
+    }
+  }
+
+  onTap: screen()
+
+  Column {
+    gap: 4
+    padding: 2
+
+    Row {
+      gap: 6
+      align: center
+      fill: width
+
+      Text {
+        spans: [
+          {text: "● ", color: badgeColor},
+          {text: badgeText, bold: true, color: badgeColor}
+        ]
+        style: small
+        weight: 1
+      }
+
+      if muted {
+        Text { text: "MUTED"; style: small; color: muted }
+      }
+
+      if epChip != "" {
+        Box {
+          background: alpha(badgeColor, 0.18)
+          border: 1
+          borderColor: alpha(badgeColor, 0.45)
+          radius: 4 * corners
+          padding: [6, 2]
+          Text { text: epChip; style: small; bold: true; color: badgeColor }
+        }
+      }
+    }
+
+    Text {
+      text: active ? show : "Anime Filler Radar"
+      style: title
+      maxLines: 1
+      color: active ? foreground : muted
+    }
+
+    Text {
+      text: subLine
+      style: small
+      maxLines: 2
+      color: isAlert ? foreground : muted
+    }
+  }
+
+  screen {
+    title: "Anime Filler Radar"
+
+    Column {
+      scroll: true
+      gap: 10
+      padding: 12
+
+      Row {
+        gap: 8
+        align: center
+        fill: width
+
+        Box {
+          background: alpha(badgeColor, 0.2)
+          border: 1
+          borderColor: badgeColor
+          radius: 6 * corners
+          padding: [10, 4]
+          Text { text: badgeText; style: small; bold: true; color: badgeColor }
+        }
+
+        if epChip != "" {
+          Text { text: epChip; style: body; bold: true; color: foreground }
+        }
+
+        Spacer { weight: 1 }
+
+        Text { text: online ? pcHost : "offline"; style: muted }
+      }
+
+      if active {
+        Text { text: show; style: title; maxLines: 2 }
+
+        if epTitle != "" {
+          Text { text: "Episode ${ep} — ${epTitle}"; style: body; color: muted }
+        }
+
+        if verdictLabel != "" {
+          Box {
+            fill: width
+            background: alpha(verdictColor, 0.18)
+            border: 1
+            borderColor: verdictColor
+            radius: 8 * corners
+            padding: 10
+            Column {
+              gap: 2
+              Text { text: verdictLabel; style: body; bold: true; color: verdictColor }
+              if arcName != "" {
+                Text { text: arcName; style: small; color: foreground }
+              }
+            }
+          }
+        }
+
+        if desc != "" {
+          Box {
+            fill: width
+            background: surface
+            border: 1
+            borderColor: border
+            radius: 8 * corners
+            padding: 10
+            Column {
+              gap: 4
+              Text { text: "WHAT HAPPENS"; style: label; color: muted }
+              Text { text: desc; style: body; color: foreground }
+            }
+          }
+        }
+
+        if arcLen > 1 {
+          Row {
+            fill: width
+            Text { text: "Filler range"; style: muted; weight: 1 }
+            Text { text: "Ep ${arcStart}–${arcEnd} (${arcLen} eps)"; style: body; bold: true }
+          }
+        }
+
+        if nextCanon > 0 {
+          Row {
+            fill: width
+            Text { text: "Next canon"; style: muted; weight: 1 }
+            Text {
+              text: nextCanonTitle != "" ? "Ep ${nextCanon} — ${nextCanonTitle}" : "Ep ${nextCanon}"
+              style: body
+              bold: true
+              color: green
+            }
+          }
+        }
+
+        if sourceName != "" {
+          Row {
+            fill: width
+            Text { text: "Source"; style: muted; weight: 1 }
+            Text { text: sourceName; style: small; color: muted }
+          }
+        }
+      } else {
+        Box {
+          fill: width
+          background: surface
+          border: 1
+          borderColor: border
+          radius: 8 * corners
+          padding: 12
+          Column {
+            gap: 4
+            Text {
+              text: online ? "No anime playing on ${pcHost}" : "Can't reach PC at ${api}"
+              style: body
+              bold: true
+            }
+            Text {
+              text: online ? "Start watching an anime on your PC and this radar will lock on automatically." : "Make sure your PC is awake, anime-filler-watch is running, and both devices are on Tailscale or the same Wi-Fi."
+              style: small
+              color: muted
+            }
+          }
+        }
+      }
+
+      Row {
+        gap: 8
+        wrap: true
+
+        if sourceUrl != "" {
+          Button { text: "Filler Guide"; color: accent; onTap: url(sourceUrl) }
+        }
+
+        Button {
+          text: muted ? "Unmute Pings" : "Mute Pings"
+          color: muted ? yellow : foreground
+          onTap: muted = !muted
+        }
+
+        Button {
+          text: "Test Ping"
+          color: cyan
+          onTap: {
+            notify("Anime Filler Radar", "Phone link to ${pcHost} is live!")
+            haptic()
+          }
+        }
+
+        Button { text: "Close"; color: muted; onTap: close() }
+      }
+    }
+  }
+}

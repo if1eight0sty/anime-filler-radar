@@ -71,6 +71,37 @@ anime-filler-watch --test "Naruto: Shippuden - Episode 223" --notify  # Safe to 
 anime-filler-watch --test "One Piece - Episode 196" --notify          # Must-Watch Filler ★ (G-8)
 ```
 
+## Android Phone Integration ([Omalauncher](https://github.com/SimonSchubert/omalauncher) + Lock-Screen Push)
+
+The PC daemon runs a lightweight HTTP bridge on port `8765` (`/state.json`, `/health`, `/widget`).
+
+### 1. Omalauncher Live Home-Screen Widget (OWL)
+
+Run on your PC to see your exact Tailscale / LAN one-liner:
+```bash
+anime-filler-watch --show-url
+```
+
+Then run that one-liner inside **Omalauncher's terminal** on your phone (automatically pre-fills your PC's IP):
+```bash
+curl -s http://<YOUR-PC-IP>:8765/widget -o ~/.config/omalauncher/widgets/55-anime-filler.owl
+owl-check 55-anime-filler.owl
+```
+
+Features on your phone:
+- Live Omarchy-themed home-screen tile showing the current anime, episode, `FILLER`/`MIXED`/`CANON` status, and next-canon skip target.
+- Native Android notification (`notify`) + haptic buzz whenever a new filler or mixed episode hits on your PC.
+- Tap the tile to open a full tactical briefing screen (spoiler-free arc summary, watch/skip verdict, filler range, next canon episode, mute toggle, and AnimeFillerList link).
+
+### 2. Optional: Instant Lock-Screen Pings (`ntfy`)
+
+Omalauncher pauses widget polling when your phone screen is off. For instant pings even while your phone is locked in your pocket:
+1. Install the free open-source **ntfy** app on Android and subscribe to a private topic name (e.g. `my-anime-radar-9482`).
+2. Link your PC daemon in one command:
+   ```bash
+   anime-filler-watch --set-ntfy my-anime-radar-9482
+   ```
+
 ## Uninstall
 
 ```bash

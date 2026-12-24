@@ -13,13 +13,16 @@ from __future__ import annotations
 
 import argparse
 import difflib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 import re
 import select
 import signal
+import socket
 import subprocess
 import sys
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -35,7 +38,18 @@ JIKAN_CACHE_DIR = CACHE_DIR / "jikan"
 TVMAZE_CACHE_DIR = CACHE_DIR / "tvmaze"
 INDEX_CACHE_FILE = CACHE_DIR / "shows_index.json"
 STATE_FILE = CACHE_DIR / "state.json"
-ARC_GUIDE_FILE = Path.home() / ".local" / "share" / "anime-filler-watch" / "filler_arcs.json"
+DATA_DIR = Path.home() / ".local" / "share" / "anime-filler-watch"
+ARC_GUIDE_FILE = DATA_DIR / "filler_arcs.json"
+OWL_WIDGET_FILE = DATA_DIR / "55-anime-filler.owl"
+CONFIG_FILE = Path.home() / ".config" / "anime-filler-watch" / "config.json"
+
+DEFAULT_CONFIG: dict[str, Any] = {
+    "http_enabled": True,
+    "http_host": "0.0.0.0",
+    "http_port": 8765,
+    "ntfy_topic": "",
+    "ntfy_server": "https://ntfy.sh",
+}
 
 CACHE_TTL_SECONDS = 7 * 24 * 3600  # 7 days
 USER_AGENT = (
@@ -1069,13 +1083,32 @@ def detect_current_anime() -> tuple[ParsedMedia, dict[str, Any]] | None:
     return None
 
 
+def load_config() -> dict[str, Any]:
+    cfg = dict(DEFAULT_CONFIG)
+    if CONFIG_FILE.exists():
+        try:
+            user_cfg = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+            if isinstance(user_cfg, dict):
+                cfg.update(user_cfg)
+        except Exception as exc:
+            print(f"[anime-filler-watch] Failed reading config: {exc}", file=sys.stderr)
+    return cfg
+
+
+def save_config(cfg: dict[str, Any]) -> None:
+    CONFIG_FILE.parent.mkdir(parents=True, exist_ok=True)
+    CONFIG_FILE.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+
+
 def build_state(
     parsed: ParsedMedia | None = None,
     result: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    hostname = socket.gethostname()
     if parsed is None or result is None:
         return {
             "active": False,
+            "host": hostname,
             "status": "none",
             "label": "",
             "show": "",
@@ -1101,6 +1134,7 @@ def build_state(
 
     return {
         "active": True,
+        "host": hostname,
         "status": result["status"],
         "label": result["label"],
         "show": result["show"],
@@ -1222,6 +1256,105 @@ def send_filler_notification(state: dict[str, Any]) -> None:
     except Exception as exc:
         print(f"[anime-filler-watch] notify-send failed: {exc}", file=sys.stderr)
 
+    # Optional background phone push via ntfy (works even when phone screen is locked)
+    cfg = load_config()
+    ntfy_topic = (cfg.get("ntfy_topic") or "").strip()
+    if ntfy_topic:
+        ntfy_server = (cfg.get("ntfy_server") or "https://ntfy.sh").rstrip("/")
+        priority = "4" if status == "filler" else "3"
+        tags = "star,tv" if verdict == "must_watch" else ("warning,tv" if status == "filler" else "information_source,tv")
+        headers = {
+            "Title": summary,
+            "Priority": priority,
+            "Tags": tags,
+        }
+        if state.get("source_url"):
+            headers["Click"] = str(state["source_url"])
+
+        def _push_ntfy() -> None:
+            try:
+                requests.post(
+                    f"{ntfy_server}/{ntfy_topic}",
+                    data=body.encode("utf-8"),
+                    headers=headers,
+                    timeout=8,
+                )
+            except Exception as exc:
+                print(f"[anime-filler-watch] ntfy push failed: {exc}", file=sys.stderr)
+
+        threading.Thread(target=_push_ntfy, daemon=True).start()
+
+
+class _ReusableThreadingHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
+def start_http_server(cfg: dict[str, Any]) -> ThreadingHTTPServer | None:
+    if not cfg.get("http_enabled", True):
+        return None
+    host = str(cfg.get("http_host") or "0.0.0.0")
+    port = int(cfg.get("http_port") or 8765)
+
+    class RadarHandler(BaseHTTPRequestHandler):
+        def log_message(self, _fmt: str, *_args: Any) -> None:
+            return
+
+        def _send_bytes(self, status_code: int, content_type: str, payload: bytes) -> None:
+            self.send_response(status_code)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def do_GET(self) -> None:
+            path = urlparse(self.path).path.rstrip("/") or "/"
+            if path in ("/state.json", "/state", "/"):
+                if STATE_FILE.exists():
+                    try:
+                        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+                    except Exception:
+                        data = build_state(None, None)
+                else:
+                    data = build_state(None, None)
+                data.setdefault("host", socket.gethostname())
+                self._send_bytes(200, "application/json; charset=utf-8", json.dumps(data).encode("utf-8"))
+                return
+
+            if path == "/health":
+                payload = json.dumps({"ok": True, "host": socket.gethostname()}).encode("utf-8")
+                self._send_bytes(200, "application/json; charset=utf-8", payload)
+                return
+
+            if path in ("/widget", "/55-anime-filler.owl"):
+                if not OWL_WIDGET_FILE.exists():
+                    self._send_bytes(404, "text/plain; charset=utf-8", b"OWL widget template not installed.\n")
+                    return
+                req_host = self.headers.get("Host") or f"127.0.0.1:{port}"
+                owl_text = OWL_WIDGET_FILE.read_text(encoding="utf-8")
+                owl_text = re.sub(
+                    r'let api = "http://[^"]+"',
+                    f'let api = "http://{req_host}"',
+                    owl_text,
+                    count=1,
+                )
+                self._send_bytes(200, "text/plain; charset=utf-8", owl_text.encode("utf-8"))
+                return
+
+            self._send_bytes(404, "application/json; charset=utf-8", b'{"error":"not found"}')
+
+    try:
+        server = _ReusableThreadingHTTPServer((host, port), RadarHandler)
+    except OSError as exc:
+        print(f"[anime-filler-watch] HTTP bridge failed to bind {host}:{port}: {exc}", file=sys.stderr)
+        return None
+
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    print(f"[anime-filler-watch] HTTP bridge listening on http://{host}:{port}/state.json")
+    return server
+
 
 def run_daemon() -> None:
     running = True
@@ -1234,6 +1367,8 @@ def run_daemon() -> None:
     signal.signal(signal.SIGINT, handle_stop)
 
     ensure_dirs()
+    cfg = load_config()
+    http_server = start_http_server(cfg)
     last_state: dict[str, Any] | None = None
     last_notified_key: tuple[str, int, str] | None = None
 
@@ -1318,6 +1453,34 @@ def run_daemon() -> None:
 
     # Clear active state on clean shutdown
     write_state(build_state(None, None))
+    if http_server is not None:
+        http_server.shutdown()
+        http_server.server_close()
+
+
+def detect_local_ips() -> list[tuple[str, str]]:
+    ips: list[tuple[str, str]] = []
+    try:
+        out = subprocess.check_output(["tailscale", "ip", "-4"], text=True, stderr=subprocess.DEVNULL, timeout=2)
+        for line in out.splitlines():
+            ip = line.strip()
+            if ip:
+                ips.append(("Tailscale", ip))
+    except Exception:
+        pass
+    try:
+        out = subprocess.check_output(["ip", "-4", "-o", "addr", "show"], text=True, stderr=subprocess.DEVNULL, timeout=2)
+        for line in out.splitlines():
+            parts = line.split()
+            if len(parts) >= 4:
+                iface, cidr = parts[1], parts[3]
+                ip = cidr.split("/")[0]
+                if iface.startswith(("lo", "docker", "br-", "veth", "tailscale")):
+                    continue
+                ips.append((iface, ip))
+    except Exception:
+        pass
+    return ips
 
 
 def main() -> int:
@@ -1328,8 +1491,33 @@ def main() -> int:
     parser.add_argument("--url", default="", help="Optional URL to pair with --test")
     parser.add_argument("--notify", action="store_true", help="Send desktop notification in --once or --test mode")
     parser.add_argument("--write-state", action="store_true", help="Write result to state.json in --test mode")
+    parser.add_argument("--set-ntfy", metavar="TOPIC", help="Set ntfy.sh topic for background phone push alerts (pass '' to disable)")
+    parser.add_argument("--show-url", action="store_true", help="Print phone widget install URLs for this PC")
     parser.add_argument("--clear-cache", action="store_true", help="Clear cached AnimeFillerList & Jikan data")
     args = parser.parse_args()
+
+    if args.set_ntfy is not None:
+        cfg = load_config()
+        cfg["ntfy_topic"] = args.set_ntfy.strip()
+        save_config(cfg)
+        if cfg["ntfy_topic"]:
+            print(f"Saved ntfy topic '{cfg['ntfy_topic']}' to {CONFIG_FILE}")
+            print(f"Subscribe to '{cfg['ntfy_topic']}' in the ntfy Android app for lock-screen pings.")
+        else:
+            print(f"Disabled ntfy push alerts in {CONFIG_FILE}")
+        return 0
+
+    if args.show_url:
+        cfg = load_config()
+        port = int(cfg.get("http_port") or 8765)
+        ips = detect_local_ips()
+        if not ips:
+            print(f"HTTP bridge port: {port} (no non-loopback IPv4 detected)")
+            return 0
+        print("Omalauncher one-liner (run on your phone's terminal):")
+        for label, ip in ips:
+            print(f"  [{label}] curl -s http://{ip}:{port}/widget -o ~/.config/omalauncher/widgets/55-anime-filler.owl")
+        return 0
 
     if args.clear_cache:
         import shutil
